@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <pattern id="pat_p01_1" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M13 2 L24 13 L13 24 L2 13 Z" fill="none" stroke="#B5472E" stroke-width="0.8" opacity="0.10"/>
+      <line x1="0" y1="13" x2="26" y2="13" stroke="#1F2A5C" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.11"/>
+    </pattern>
+    <radialGradient id="glow_p01_1" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#FAF5EA" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F4ECE0" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft Natural Daylight Background -->
+  <rect width="400" height="500" fill="url(#glow_p01_1)"/>
+  <rect width="400" height="500" fill="url(#pat_p01_1)"/>
+
+  <!-- Arch Craft Backdrop Frame -->
+  <path d="M52 442 V175 C52 96 118 42 200 42 C282 42 348 96 348 175 V442 C348 453 339 462 328 462 H72 C61 462 52 453 52 442Z" fill="#FAF5EA" opacity="0.76" stroke="#E3D8C3" stroke-width="1.5"/>
+
+  <!-- Centered Craft Illustration (No text labels inside SVG) -->
+  
+        <g transform="translate(80, 90)">
+          <!-- Folded Stole Panels -->
+          <rect x="24" y="28" width="160" height="235" rx="12" fill="#1F2A5C" opacity="0.86" transform="rotate(-4 104 145)"/>
+          <rect x="46" y="18" width="165" height="240" rx="12" fill="#B5472E"/>
+          <!-- Kantha running stitch or hill-weave bands -->
+          <line x1="62" y1="48" x2="195" y2="48" stroke="#FAF5EA" stroke-width="2.2" stroke-dasharray="8 5" stroke-linecap="round"/><line x1="62" y1="72" x2="195" y2="72" stroke="#FAF5EA" stroke-width="2.2" stroke-dasharray="8 5" stroke-linecap="round"/><line x1="62" y1="96" x2="195" y2="96" stroke="#FAF5EA" stroke-width="2.2" stroke-dasharray="8 5" stroke-linecap="round"/><line x1="62" y1="120" x2="195" y2="120" stroke="#FAF5EA" stroke-width="2.2" stroke-dasharray="8 5" stroke-linecap="round"/><line x1="62" y1="144" x2="195" y2="144" stroke="#FAF5EA" stroke-width="2.2" stroke-dasharray="8 5" stroke-linecap="round"/><line x1="62" y1="168" x2="195" y2="168" stroke="#FAF5EA" stroke-width="2.2" stroke-dasharray="8 5" stroke-linecap="round"/><line x1="62" y1="192" x2="195" y2="192" stroke="#FAF5EA" stroke-width="2.2" stroke-dasharray="8 5" stroke-linecap="round"/>
+          <rect x="46" y="212" width="165" height="24" fill="#E0A526"/>
+          <!-- Fringe tassels -->
+          <line x1="56" y1="258" x2="56" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="70" y1="258" x2="70" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="84" y1="258" x2="84" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="98" y1="258" x2="98" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="112" y1="258" x2="112" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="126" y1="258" x2="126" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="140" y1="258" x2="140" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="154" y1="258" x2="154" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="168" y1="258" x2="168" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="182" y1="258" x2="182" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/><line x1="196" y1="258" x2="196" y2="276" stroke="#B5472E" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 55 320 385" width="320" height="385">
+  <defs>
+    <radialGradient id="gshadow_p34" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2A5C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1F2A5C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="412" rx="108" ry="16" fill="url(#gshadow_p34)"/>
+  <!-- Centered Craft Illustration (No text labels inside SVG) -->
+  
+        <g transform="translate(70, 130)">
+          <rect x="44" y="35" width="172" height="130" rx="16" fill="#1F2A5C" stroke="#E0A526" stroke-width="2.5"/>
+          <!-- Brass Zipper & Pull -->
+          <line x1="56" y1="35" x2="204" y2="35" stroke="#B5472E" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="192" cy="35" r="8" fill="#B5472E" stroke="#E0A526" stroke-width="2"/>
+          <!-- Kantha Wave Running Stitches -->
+          <path d="M62 82 Q104 62 144 82 T198 82" fill="none" stroke="#FAF5EA" stroke-width="2.6" stroke-dasharray="7 5"/>
+          <path d="M62 114 Q104 94 144 114 T198 114" fill="none" stroke="#B5472E" stroke-width="2.6" stroke-dasharray="7 5"/>
+          <path d="M62 146 Q104 126 144 146 T198 146" fill="none" stroke="#FAF5EA" stroke-width="2.2" stroke-dasharray="6 5"/>
+        </g>
+</svg>

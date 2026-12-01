@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <pattern id="pat_p13_1" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M13 2 L24 13 L13 24 L2 13 Z" fill="none" stroke="#B5472E" stroke-width="0.8" opacity="0.10"/>
+      <line x1="0" y1="13" x2="26" y2="13" stroke="#1F2A5C" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.11"/>
+    </pattern>
+    <radialGradient id="glow_p13_1" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#FAF5EA" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F4ECE0" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft Natural Daylight Background -->
+  <rect width="400" height="500" fill="url(#glow_p13_1)"/>
+  <rect width="400" height="500" fill="url(#pat_p13_1)"/>
+
+  <!-- Arch Craft Backdrop Frame -->
+  <path d="M52 442 V175 C52 96 118 42 200 42 C282 42 348 96 348 175 V442 C348 453 339 462 328 462 H72 C61 462 52 453 52 442Z" fill="#FAF5EA" opacity="0.76" stroke="#E3D8C3" stroke-width="1.5"/>
+
+  <!-- Centered Craft Illustration (No text labels inside SVG) -->
+  
+        <g transform="translate(85, 85)">
+          <!-- Draped Saree Folds & Aanchal -->
+          <path d="M30 20 H185 C200 20 210 32 210 48 V265 C210 278 200 286 185 286 H50 C35 286 25 275 25 260 V28 C25 23 27 20 30 20Z" fill="#B5472E" opacity="0.92"/>
+          <!-- Vertical Pleat Lines -->
+          <line x1="65" y1="20" x2="65" y2="286" stroke="#FAF5EA" stroke-width="1.6" opacity="0.38"/>
+          <line x1="102" y1="20" x2="102" y2="286" stroke="#FAF5EA" stroke-width="1.6" opacity="0.38"/>
+          <line x1="138" y1="20" x2="138" y2="286" stroke="#FAF5EA" stroke-width="1.6" opacity="0.38"/>
+          <!-- Woven Paar / Aanchal Border -->
+          <rect x="25" y="212" width="185" height="42" fill="#E0A526"/>
+          <path d="M32 233 L48 219 L64 233 L80 219 L96 233 L112 219 L128 233 L144 219 L160 233 L176 219 L192 233 L204 223" fill="none" stroke="#1F2A5C" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Jamdani / Kantha Buti Motifs -->
+          <polygon points="82,78 94,90 82,102 70,90" fill="#E0A526"/>
+          <polygon points="154,68 166,80 154,92 142,80" fill="#FAF5EA" opacity="0.9"/>
+          <polygon points="118,136 130,148 118,160 106,148" fill="#E0A526"/>
+          <polygon points="64,158 74,168 64,178 54,168" fill="#FAF5EA" opacity="0.9"/>
+          <polygon points="172,152 182,162 172,172 162,162" fill="#E0A526"/>
+          <!-- Hand-twisted Tassels -->
+          <line x1="38" y1="286" x2="38" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="53" y1="286" x2="53" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="68" y1="286" x2="68" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="83" y1="286" x2="83" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="98" y1="286" x2="98" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="113" y1="286" x2="113" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="128" y1="286" x2="128" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="143" y1="286" x2="143" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="158" y1="286" x2="158" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="173" y1="286" x2="173" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="188" y1="286" x2="188" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/><line x1="203" y1="286" x2="203" y2="304" stroke="#1F2A5C" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        
+</svg>

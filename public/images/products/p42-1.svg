@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <pattern id="pat_p42_1" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M13 2 L24 13 L13 24 L2 13 Z" fill="none" stroke="#E0A526" stroke-width="0.8" opacity="0.10"/>
+      <line x1="0" y1="13" x2="26" y2="13" stroke="#1F2A5C" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.11"/>
+    </pattern>
+    <radialGradient id="glow_p42_1" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#FAF5EA" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F5EADF" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft Natural Daylight Background -->
+  <rect width="400" height="500" fill="url(#glow_p42_1)"/>
+  <rect width="400" height="500" fill="url(#pat_p42_1)"/>
+
+  <!-- Arch Craft Backdrop Frame -->
+  <path d="M52 442 V175 C52 96 118 42 200 42 C282 42 348 96 348 175 V442 C348 453 339 462 328 462 H72 C61 462 52 453 52 442Z" fill="#FAF5EA" opacity="0.76" stroke="#E3D8C3" stroke-width="1.5"/>
+
+  <!-- Centered Craft Illustration (No text labels inside SVG) -->
+  
+        <g transform="translate(75, 115)">
+          <rect x="35" y="76" width="180" height="150" rx="14" fill="#E0A526"/>
+          <rect x="25" y="46" width="200" height="38" rx="9" fill="#B5472E"/>
+          <!-- Handloom Ribbon -->
+          <rect x="112" y="46" width="26" height="180" fill="#1F2A5C"/>
+          <rect x="35" y="138" width="180" height="24" fill="#1F2A5C" opacity="0.92"/>
+          <!-- Ribbon Bow -->
+          <path d="M125 46 C92 10 66 32 112 46 Z" fill="#1F2A5C"/>
+          <path d="M125 46 C158 10 184 32 138 46 Z" fill="#1F2A5C"/>
+          <!-- Signed Maker Tag (pure visual shape, no text) -->
+          <rect x="142" y="92" width="48" height="26" rx="6" fill="#FAF5EA" transform="rotate(8 166 105)"/>
+          <circle cx="151" cy="105" r="3" fill="#E0A526"/>
+          <line x1="158" y1="105" x2="180" y2="105" stroke="#1F2A5C" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        
+</svg>

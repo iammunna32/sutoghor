@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 55 320 385" width="320" height="385">
+  <defs>
+    <radialGradient id="gshadow_p06" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2A5C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1F2A5C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="412" rx="108" ry="16" fill="url(#gshadow_p06)"/>
+  <!-- Centered Craft Illustration (No text labels inside SVG) -->
+  
+        <g transform="translate(80, 85)">
+          <!-- Tote Straps -->
+          <path d="M84 92 V40 C84 16 156 16 156 40 V92" fill="none" stroke="#E0A526" stroke-width="11" stroke-linecap="round"/>
+          <!-- Tote Body -->
+          <path d="M36 86 H204 L190 278 C189 288 181 295 170 295 H70 C59 295 51 288 50 278 L36 86Z" fill="#1F2A5C"/>
+          <!-- Handloom Woven Band -->
+          <rect x="44" y="152" width="152" height="62" fill="#B5472E"/>
+          <line x1="46" y1="172" x2="194" y2="172" stroke="#E0A526" stroke-width="3" stroke-dasharray="8 6"/>
+          <line x1="46" y1="194" x2="194" y2="194" stroke="#FAF5EA" stroke-width="2.6" stroke-dasharray="6 5"/>
+        </g>
+</svg>

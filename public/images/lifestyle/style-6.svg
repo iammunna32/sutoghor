@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" width="400" height="380">
+  <rect width="400" height="380" fill="#F5EBDD"/>
+  <!-- Decorative woven border -->
+  <rect x="16" y="16" width="368" height="348" rx="16" fill="none" stroke="#B5472E" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.45"/>
+  <!-- Abstract editorial composition -->
+  <circle cx="200" cy="165" r="88" fill="#3E6B4F" opacity="0.12"/>
+  <path d="M125 225 C145 125 255 125 275 225 Z" fill="#B5472E" opacity="0.82"/>
+  <circle cx="200" cy="135" r="28" fill="#3E6B4F" opacity="0.85"/>
+  <path d="M140 185 Q200 215 260 185" fill="none" stroke="#FAF5EA" stroke-width="3" stroke-dasharray="6 4"/>
+  <!-- Label -->
+  <rect x="32" y="294" width="336" height="54" rx="10" fill="#FAF5EA" opacity="0.92"/>
+  <text x="200" y="318" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="600" fill="#1F2A5C">Unwrapping Home in Toronto</text>
+  <text x="200" y="337" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#6B6159">#WornWithAStory · Diaspora Gift Set with signed artisan card</text>
+</svg>

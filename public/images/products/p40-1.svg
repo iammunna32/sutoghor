@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <pattern id="pat_p40_1" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M13 2 L24 13 L13 24 L2 13 Z" fill="none" stroke="#B5472E" stroke-width="0.8" opacity="0.10"/>
+      <line x1="0" y1="13" x2="26" y2="13" stroke="#E0A526" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.11"/>
+    </pattern>
+    <radialGradient id="glow_p40_1" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#FAF5EA" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F3E6D8" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft Natural Daylight Background -->
+  <rect width="400" height="500" fill="url(#glow_p40_1)"/>
+  <rect width="400" height="500" fill="url(#pat_p40_1)"/>
+
+  <!-- Arch Craft Backdrop Frame -->
+  <path d="M52 442 V175 C52 96 118 42 200 42 C282 42 348 96 348 175 V442 C348 453 339 462 328 462 H72 C61 462 52 453 52 442Z" fill="#FAF5EA" opacity="0.76" stroke="#E3D8C3" stroke-width="1.5"/>
+
+  <!-- Centered Craft Illustration (No text labels inside SVG) -->
+  
+        <g transform="translate(75, 110)">
+          <!-- Woven Shital Pati Coasters / Runner -->
+          <rect x="26" y="24" width="145" height="145" rx="18" fill="#E0A526" opacity="0.78"/>
+          <rect x="74" y="68" width="150" height="150" rx="18" fill="#B5472E" stroke="#FAF5EA" stroke-width="3"/>
+          <!-- Chevron Cane Weave -->
+          <path d="M96 108 L118 92 L140 108 L162 92 L184 108 L204 94" fill="none" stroke="#1F2A5C" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M96 142 L118 126 L140 142 L162 126 L184 142 L204 128" fill="none" stroke="#FAF5EA" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M96 176 L118 160 L140 176 L162 160 L184 176 L204 162" fill="none" stroke="#1F2A5C" stroke-width="3.2" stroke-linejoin="round"/>
+        </g>
+        
+</svg>

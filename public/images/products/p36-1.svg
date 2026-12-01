@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <pattern id="pat_p36_1" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M13 2 L24 13 L13 24 L2 13 Z" fill="none" stroke="#B5472E" stroke-width="0.8" opacity="0.10"/>
+      <line x1="0" y1="13" x2="26" y2="13" stroke="#E0A526" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.11"/>
+    </pattern>
+    <radialGradient id="glow_p36_1" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#FAF5EA" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F3E6D8" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft Natural Daylight Background -->
+  <rect width="400" height="500" fill="url(#glow_p36_1)"/>
+  <rect width="400" height="500" fill="url(#pat_p36_1)"/>
+
+  <!-- Arch Craft Backdrop Frame -->
+  <path d="M52 442 V175 C52 96 118 42 200 42 C282 42 348 96 348 175 V442 C348 453 339 462 328 462 H72 C61 462 52 453 52 442Z" fill="#FAF5EA" opacity="0.76" stroke="#E3D8C3" stroke-width="1.5"/>
+
+  <!-- Centered Craft Illustration (No text labels inside SVG) -->
+  
+        <g transform="translate(80, 85)">
+          <!-- Tote Straps -->
+          <path d="M84 92 V40 C84 16 156 16 156 40 V92" fill="none" stroke="#E0A526" stroke-width="11" stroke-linecap="round"/>
+          <!-- Tote Body -->
+          <path d="M36 86 H204 L190 278 C189 288 181 295 170 295 H70 C59 295 51 288 50 278 L36 86Z" fill="#B5472E"/>
+          <!-- Handloom Woven Band -->
+          <rect x="44" y="152" width="152" height="62" fill="#1F2A5C"/>
+          <line x1="46" y1="172" x2="194" y2="172" stroke="#E0A526" stroke-width="3" stroke-dasharray="8 6"/>
+          <line x1="46" y1="194" x2="194" y2="194" stroke="#FAF5EA" stroke-width="2.6" stroke-dasharray="6 5"/>
+        </g>
+        
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 55 320 385" width="320" height="385">
+  <defs>
+    <radialGradient id="gshadow_p45" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2A5C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1F2A5C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="412" rx="108" ry="16" fill="url(#gshadow_p45)"/>
+  <!-- Centered Craft Illustration (No text labels inside SVG) -->
+  
+        <g transform="translate(75, 115)">
+          <rect x="35" y="76" width="180" height="150" rx="14" fill="#1F2A5C"/>
+          <rect x="25" y="46" width="200" height="38" rx="9" fill="#B5472E"/>
+          <!-- Handloom Ribbon -->
+          <rect x="112" y="46" width="26" height="180" fill="#3E6B4F"/>
+          <rect x="35" y="138" width="180" height="24" fill="#3E6B4F" opacity="0.92"/>
+          <!-- Ribbon Bow -->
+          <path d="M125 46 C92 10 66 32 112 46 Z" fill="#3E6B4F"/>
+          <path d="M125 46 C158 10 184 32 138 46 Z" fill="#3E6B4F"/>
+          <!-- Signed Maker Tag (pure visual shape, no text) -->
+          <rect x="142" y="92" width="48" height="26" rx="6" fill="#FAF5EA" transform="rotate(8 166 105)"/>
+          <circle cx="151" cy="105" r="3" fill="#1F2A5C"/>
+          <line x1="158" y1="105" x2="180" y2="105" stroke="#3E6B4F" stroke-width="2" stroke-linecap="round"/>
+        </g>
+</svg>
