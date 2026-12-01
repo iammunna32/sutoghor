@@ -331,7 +331,7 @@ export function getPublicProducts<T extends Record<string, any>>(baseProducts: T
             en: ap.longDescEn || ap.shortDescEn || base.description.en,
             bn: ap.longDescBn || ap.shortDescBn || base.description.bn
           },
-          images: imageUrls.length > 0 ? imageUrls : [],
+          images: imageUrls.length > 0 ? imageUrls : Array.isArray(ap.images) ? [] : base.images,
           alt: { en: altEn, bn: altBn },
           stockAvailable:
             typeof ap.stockQuantity === 'number'
@@ -425,11 +425,17 @@ export async function revalidateCmsFromSupabase(): Promise<boolean> {
 
   let changed = false;
   try {
-    const [cmsResp, settingsResp] = await Promise.all([
+    const [cmsResp, settingsResp, productsResp, imagesResp] = await Promise.all([
       fetch(`${url}/rest/v1/site_content?select=key,published_data`, {
         headers: { apikey: key, Authorization: `Bearer ${key}` }
       }),
       fetch(`${url}/rest/v1/store_settings?id=eq.1&select=accept_orders,maintenance_mode`, {
+        headers: { apikey: key, Authorization: `Bearer ${key}` }
+      }),
+      fetch(`${url}/rest/v1/products?select=*`, {
+        headers: { apikey: key, Authorization: `Bearer ${key}` }
+      }),
+      fetch(`${url}/rest/v1/product_images?select=*&order=sort_order.asc`, {
         headers: { apikey: key, Authorization: `Bearer ${key}` }
       })
     ]);
@@ -469,6 +475,80 @@ export async function revalidateCmsFromSupabase(): Promise<boolean> {
             maintenanceMode: Boolean(sRows[0].maintenance_mode)
           })
         );
+        changed = true;
+      }
+    }
+
+    if (productsResp.ok) {
+      const dbProducts: Array<Record<string, unknown>> = await productsResp.json();
+      const dbImages: Array<Record<string, unknown>> = imagesResp.ok ? await imagesResp.json() : [];
+      if (Array.isArray(dbProducts) && dbProducts.length > 0) {
+        const imgsByPid = new Map<string, StoredAdminImage[]>();
+        for (const row of dbImages) {
+          const pid = String(row.product_id || '');
+          if (!pid) continue;
+          const list = imgsByPid.get(pid) || [];
+          list.push({
+            id: String(row.id || `${pid}-img-${list.length}`),
+            url: String(row.url || ''),
+            altEn: String(row.alt_en || ''),
+            altBn: String(row.alt_bn || ''),
+            isMain: Boolean(row.is_main),
+            isHover: Boolean(row.is_hover)
+          });
+          imgsByPid.set(pid, list);
+        }
+
+        const existingLocal: StoredAdminProduct[] = (() => {
+          try {
+            const raw = localStorage.getItem(ADMIN_PRODUCTS_STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+          } catch {
+            return [];
+          }
+        })();
+        const mergedById = new Map<string, StoredAdminProduct>(existingLocal.map((p) => [p.id, p]));
+
+        for (const row of dbProducts) {
+          const id = String(row.id || '');
+          if (!id) continue;
+          const prev = mergedById.get(id);
+          const imgs = imgsByPid.get(id);
+          mergedById.set(id, {
+            ...(prev || {}),
+            id,
+            slug: String(row.slug || prev?.slug || id),
+            nameEn: String(row.name_en || prev?.nameEn || ''),
+            nameBn: String(row.name_bn || prev?.nameBn || ''),
+            shortDescEn: String(row.short_desc_en ?? prev?.shortDescEn ?? ''),
+            shortDescBn: String(row.short_desc_bn ?? prev?.shortDescBn ?? ''),
+            longDescEn: String(row.long_desc_en ?? prev?.longDescEn ?? ''),
+            longDescBn: String(row.long_desc_bn ?? prev?.longDescBn ?? ''),
+            categorySlug: String(row.category_slug || prev?.categorySlug || 'sarees'),
+            subcategorySlug: String(row.subcategory_slug || prev?.subcategorySlug || ''),
+            craftRegionSlug: String(row.craft_region_slug || prev?.craftRegionSlug || 'tangail'),
+            craftEn: String(row.craft_en ?? prev?.craftEn ?? ''),
+            craftBn: String(row.craft_bn ?? prev?.craftBn ?? ''),
+            techniqueEn: String(row.technique_en ?? prev?.techniqueEn ?? ''),
+            techniqueBn: String(row.technique_bn ?? prev?.techniqueBn ?? ''),
+            hoursToMake: typeof row.hours_to_make === 'number' ? row.hours_to_make : prev?.hoursToMake ?? 12,
+            badges: Array.isArray(row.badges) ? (row.badges as string[]) : prev?.badges ?? [],
+            tags: Array.isArray(row.tags) ? (row.tags as string[]) : prev?.tags ?? [],
+            fabricCareEn: String(row.fabric_care_en ?? prev?.fabricCareEn ?? ''),
+            fabricCareBn: String(row.fabric_care_bn ?? prev?.fabricCareBn ?? ''),
+            sizeInfoEn: String(row.size_info_en ?? prev?.sizeInfoEn ?? ''),
+            sizeInfoBn: String(row.size_info_bn ?? prev?.sizeInfoBn ?? ''),
+            price: typeof row.price === 'number' ? row.price : prev?.price ?? 0,
+            stockQuantity: typeof row.stock_quantity === 'number' ? row.stock_quantity : prev?.stockQuantity ?? 10,
+            stockReserved: typeof row.stock_reserved === 'number' ? row.stock_reserved : prev?.stockReserved ?? 0,
+            isFeatured: typeof row.is_featured === 'boolean' ? row.is_featured : prev?.isFeatured ?? false,
+            isTopPick: typeof row.is_top_pick === 'boolean' ? row.is_top_pick : prev?.isTopPick ?? false,
+            status: (row.status as StoredAdminProduct['status']) || prev?.status || 'published',
+            ...(imgs && imgs.length > 0 ? { images: imgs } : prev?.images ? { images: prev.images } : {})
+          });
+        }
+
+        localStorage.setItem(ADMIN_PRODUCTS_STORAGE_KEY, JSON.stringify(Array.from(mergedById.values())));
         changed = true;
       }
     }

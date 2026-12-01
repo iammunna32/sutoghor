@@ -60,6 +60,43 @@ type AdminTab =
   | 'settings'
   | 'staff';
 
+class AdminTabErrorBoundary extends React.Component {
+  declare props: { children: React.ReactNode; resetKey: string };
+  declare state: { error: Error | null };
+  declare setState: (next: { error: Error | null }) => void;
+
+  constructor(props: { children: React.ReactNode; resetKey: string }) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="bg-bg border border-accent/40 rounded-card p-6 space-y-3 text-sm">
+          <h2 className="font-display text-lg font-bold text-accent">Something went wrong in this section</h2>
+          <p className="text-xs text-muted">{this.state.error.message}</p>
+          <button
+            type="button"
+            onClick={() => this.setState({ error: null })}
+            className="btn-secondary text-xs py-2 px-4"
+          >
+            Try again
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export function AdminApp() {
   const [session, setSession] = useState<AdminSession | null>(getActiveSession);
   const [lang, setLang] = useState<'bn' | 'en'>(session?.preferredLang || 'en');
@@ -322,7 +359,9 @@ export function AdminApp() {
         </header>
 
         <main className="p-4 sm:p-6 max-w-6xl w-full mx-auto">
-          {renderContent()}
+          <AdminTabErrorBoundary resetKey={activeTab}>
+            {renderContent()}
+          </AdminTabErrorBoundary>
         </main>
       </div>
 

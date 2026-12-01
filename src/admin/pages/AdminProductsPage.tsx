@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Plus,
   Edit3,
@@ -17,6 +17,7 @@ import {
   type AdminProduct,
   type MediaAsset,
   listAdminProducts,
+  syncProductsFromSupabase,
   saveAdminProduct,
   deleteAdminProducts,
   bulkUpdateAdminProducts,
@@ -118,6 +119,16 @@ export function AdminProductsPage({ session, lang, globalSearch }: Props) {
   };
 
   const refresh = () => setProducts(listAdminProducts());
+
+  useEffect(() => {
+    let active = true;
+    syncProductsFromSupabase().then((synced) => {
+      if (active) setProducts(synced);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filtered = useMemo(() => {
     const q = globalSearch.trim().toLowerCase();

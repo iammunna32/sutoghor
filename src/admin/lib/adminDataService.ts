@@ -774,7 +774,187 @@ export function saveAdminProduct(
     };
   }
   notifyStorefrontProductsUpdated();
+
+  // Persist product & images to Supabase when connected
+  syncProductToSupabase(product);
+
   return { ok: true, product };
+}
+
+async function syncProductToSupabase(product: AdminProduct): Promise<void> {
+  const sb = getSupabaseClient();
+  if (!sb) return;
+  try {
+    const { error: prodErr } = await sb.from('products').upsert(
+      {
+        id: product.id,
+        slug: product.slug,
+        name_en: product.nameEn,
+        name_bn: product.nameBn,
+        short_desc_en: product.shortDescEn || '',
+        short_desc_bn: product.shortDescBn || '',
+        long_desc_en: product.longDescEn || '',
+        long_desc_bn: product.longDescBn || '',
+        category_slug: product.categorySlug,
+        subcategory_slug: product.subcategorySlug,
+        craft_region_slug: product.craftRegionSlug,
+        craft_en: product.craftEn || '',
+        craft_bn: product.craftBn || '',
+        technique_en: product.techniqueEn || '',
+        technique_bn: product.techniqueBn || '',
+        hours_to_make: product.hoursToMake || 12,
+        badges: product.badges || [],
+        tags: product.tags || [],
+        fabric_care_en: product.fabricCareEn || '',
+        fabric_care_bn: product.fabricCareBn || '',
+        size_info_en: product.sizeInfoEn || '',
+        size_info_bn: product.sizeInfoBn || '',
+        price: product.price,
+        compare_at_price: product.compareAtPrice ?? null,
+        cost_price: product.costPrice ?? null,
+        sku: product.sku || null,
+        stock_quantity: product.stockQuantity ?? 10,
+        stock_reserved: product.stockReserved ?? 0,
+        low_stock_threshold: product.lowStockThreshold ?? 3,
+        weight_grams: product.weightGrams ?? 380,
+        is_featured: Boolean(product.isFeatured),
+        is_top_pick: Boolean(product.isTopPick),
+        limited_drop_total: product.limitedDropTotal ?? null,
+        seo_title_en: product.seoTitleEn || '',
+        seo_title_bn: product.seoTitleBn || '',
+        seo_desc_en: product.seoDescEn || '',
+        seo_desc_bn: product.seoDescBn || '',
+        status: product.status || 'published',
+        scheduled_at: product.scheduledAt || null,
+        updated_at: new Date().toISOString()
+      },
+      { onConflict: 'id' }
+    );
+    if (prodErr) {
+      console.error('[Suto Ghor] Failed syncing product to Supabase:', prodErr.message);
+      return;
+    }
+
+    // Replace product_images rows for this product
+    await sb.from('product_images').delete().eq('product_id', product.id);
+    if (product.images && product.images.length > 0) {
+      const imgRows = product.images.map((img, idx) => ({
+        product_id: product.id,
+        url: img.url,
+        alt_en: img.altEn || product.nameEn,
+        alt_bn: img.altBn || product.nameBn,
+        focal_x: img.focalX ?? 50,
+        focal_y: img.focalY ?? 50,
+        sort_order: idx,
+        is_main: Boolean(img.isMain),
+        is_hover: Boolean(img.isHover)
+      }));
+      const { error: imgErr } = await sb.from('product_images').insert(imgRows);
+      if (imgErr) {
+        console.error('[Suto Ghor] Failed syncing product images to Supabase:', imgErr.message);
+      }
+    }
+  } catch (err) {
+    console.error('[Suto Ghor] Supabase product sync error:', err);
+  }
+}
+
+export async function syncProductsFromSupabase(): Promise<AdminProduct[]> {
+  const local = listAdminProducts();
+  const sb = getSupabaseClient();
+  if (!sb) return local;
+
+  try {
+    const [{ data: dbProducts, error: pErr }, { data: dbImages, error: iErr }] = await Promise.all([
+      sb.from('products').select('*'),
+      sb.from('product_images').select('*').order('sort_order', { ascending: true })
+    ]);
+
+    if (pErr || !dbProducts || dbProducts.length === 0) {
+      return local;
+    }
+
+    const imagesByProduct = new Map<string, AdminProduct['images']>();
+    if (!iErr && Array.isArray(dbImages)) {
+      for (const row of dbImages as Array<Record<string, unknown>>) {
+        const pid = String(row.product_id || '');
+        if (!pid) continue;
+        const list = imagesByProduct.get(pid) || [];
+        list.push({
+          id: String(row.id || `${pid}-img-${list.length}`),
+          url: String(row.url || ''),
+          altEn: String(row.alt_en || ''),
+          altBn: String(row.alt_bn || ''),
+          focalX: typeof row.focal_x === 'number' ? row.focal_x : 50,
+          focalY: typeof row.focal_y === 'number' ? row.focal_y : 50,
+          isMain: Boolean(row.is_main),
+          isHover: Boolean(row.is_hover)
+        });
+        imagesByProduct.set(pid, list);
+      }
+    }
+
+    const localById = new Map<string, AdminProduct>(local.map((p) => [p.id, p]));
+    const mergedById = new Map<string, AdminProduct>(local.map((p) => [p.id, p]));
+
+    for (const row of dbProducts as Array<Record<string, unknown>>) {
+      const id = String(row.id || '');
+      if (!id) continue;
+      const existing = localById.get(id);
+      const dbImgs = imagesByProduct.get(id);
+
+      mergedById.set(id, {
+        id,
+        slug: String(row.slug || existing?.slug || id),
+        nameEn: String(row.name_en || existing?.nameEn || ''),
+        nameBn: String(row.name_bn || existing?.nameBn || ''),
+        shortDescEn: String(row.short_desc_en ?? existing?.shortDescEn ?? ''),
+        shortDescBn: String(row.short_desc_bn ?? existing?.shortDescBn ?? ''),
+        longDescEn: String(row.long_desc_en ?? existing?.longDescEn ?? ''),
+        longDescBn: String(row.long_desc_bn ?? existing?.longDescBn ?? ''),
+        categorySlug: String(row.category_slug || existing?.categorySlug || 'sarees'),
+        subcategorySlug: String(row.subcategory_slug || existing?.subcategorySlug || ''),
+        craftRegionSlug: String(row.craft_region_slug || existing?.craftRegionSlug || 'tangail'),
+        craftEn: String(row.craft_en ?? existing?.craftEn ?? ''),
+        craftBn: String(row.craft_bn ?? existing?.craftBn ?? ''),
+        techniqueEn: String(row.technique_en ?? existing?.techniqueEn ?? ''),
+        techniqueBn: String(row.technique_bn ?? existing?.techniqueBn ?? ''),
+        hoursToMake: typeof row.hours_to_make === 'number' ? row.hours_to_make : existing?.hoursToMake ?? 12,
+        badges: Array.isArray(row.badges) ? (row.badges as string[]) : existing?.badges ?? [],
+        tags: Array.isArray(row.tags) ? (row.tags as string[]) : existing?.tags ?? [],
+        fabricCareEn: String(row.fabric_care_en ?? existing?.fabricCareEn ?? ''),
+        fabricCareBn: String(row.fabric_care_bn ?? existing?.fabricCareBn ?? ''),
+        sizeInfoEn: String(row.size_info_en ?? existing?.sizeInfoEn ?? ''),
+        sizeInfoBn: String(row.size_info_bn ?? existing?.sizeInfoBn ?? ''),
+        price: typeof row.price === 'number' ? row.price : existing?.price ?? 0,
+        compareAtPrice: (row.compare_at_price as number | null) ?? existing?.compareAtPrice ?? null,
+        costPrice: (row.cost_price as number | null) ?? existing?.costPrice ?? null,
+        sku: String(row.sku ?? existing?.sku ?? ''),
+        stockQuantity: typeof row.stock_quantity === 'number' ? row.stock_quantity : existing?.stockQuantity ?? 10,
+        stockReserved: typeof row.stock_reserved === 'number' ? row.stock_reserved : existing?.stockReserved ?? 0,
+        lowStockThreshold: typeof row.low_stock_threshold === 'number' ? row.low_stock_threshold : existing?.lowStockThreshold ?? 3,
+        weightGrams: typeof row.weight_grams === 'number' ? row.weight_grams : existing?.weightGrams ?? 380,
+        isFeatured: typeof row.is_featured === 'boolean' ? row.is_featured : existing?.isFeatured ?? false,
+        isTopPick: typeof row.is_top_pick === 'boolean' ? row.is_top_pick : existing?.isTopPick ?? false,
+        limitedDropTotal: (row.limited_drop_total as number | null) ?? existing?.limitedDropTotal ?? null,
+        seoTitleEn: String(row.seo_title_en ?? existing?.seoTitleEn ?? ''),
+        seoTitleBn: String(row.seo_title_bn ?? existing?.seoTitleBn ?? ''),
+        seoDescEn: String(row.seo_desc_en ?? existing?.seoDescEn ?? ''),
+        seoDescBn: String(row.seo_desc_bn ?? existing?.seoDescBn ?? ''),
+        status: (row.status as AdminProduct['status']) || existing?.status || 'published',
+        scheduledAt: (row.scheduled_at as string | null) ?? existing?.scheduledAt ?? null,
+        images: dbImgs && dbImgs.length > 0 ? dbImgs : existing?.images ?? [],
+        variants: existing?.variants ?? []
+      });
+    }
+
+    const merged = Array.from(mergedById.values());
+    writeJson(KEYS.PRODUCTS, merged);
+    notifyStorefrontProductsUpdated();
+    return merged;
+  } catch {
+    return local;
+  }
 }
 
 export function deleteAdminProducts(
@@ -789,6 +969,17 @@ export function deleteAdminProducts(
   writeJson(KEYS.DELETED_PRODUCTS, Array.from(new Set([...deleted, ...ids])));
   notifyStorefrontProductsUpdated();
   appendAudit(session!.username, 'products_deleted', 'product', ids.join(','));
+
+  const sb = getSupabaseClient();
+  if (sb && ids.length > 0) {
+    sb.from('products')
+      .delete()
+      .in('id', ids)
+      .then(() => {
+        // synced
+      });
+  }
+
   return { ok: true };
 }
 
@@ -1373,7 +1564,54 @@ export async function trackOrderPublic(orderNumber: string, phone: string): Prom
 // STORE SETTINGS & AUDIT LOGS
 // ============================================================================
 export function getStoreSettings(): StoreSettings {
-  return readJson<StoreSettings>(KEYS.SETTINGS, DEFAULT_SETTINGS);
+  const stored = readJson<Partial<StoreSettings> | null>(KEYS.SETTINGS, null);
+  if (!stored || typeof stored !== 'object') return DEFAULT_SETTINGS;
+  return {
+    ...DEFAULT_SETTINGS,
+    ...stored,
+    paymentProviders: {
+      cod: { ...DEFAULT_SETTINGS.paymentProviders.cod, ...(stored.paymentProviders?.cod || {}) },
+      bkash: { ...DEFAULT_SETTINGS.paymentProviders.bkash, ...(stored.paymentProviders?.bkash || {}) },
+      nagad: { ...DEFAULT_SETTINGS.paymentProviders.nagad, ...(stored.paymentProviders?.nagad || {}) },
+      card: { ...DEFAULT_SETTINGS.paymentProviders.card, ...(stored.paymentProviders?.card || {}) }
+    },
+    policies: {
+      ...DEFAULT_SETTINGS.policies,
+      ...(stored.policies || {})
+    }
+  };
+}
+
+export async function syncStoreSettingsFromSupabase(): Promise<StoreSettings> {
+  const current = getStoreSettings();
+  const sb = getSupabaseClient();
+  if (!sb) return current;
+  try {
+    const { data, error } = await sb.from('store_settings').select('*').eq('id', 1).maybeSingle();
+    if (error || !data) return current;
+    const merged: StoreSettings = {
+      ...current,
+      storeNameEn: data.store_name_en || current.storeNameEn,
+      storeNameBn: data.store_name_bn || current.storeNameBn,
+      phone: data.phone || current.phone,
+      email: data.email || current.email,
+      addressEn: data.address_en || current.addressEn,
+      addressBn: data.address_bn || current.addressBn,
+      orderNumberPrefix: data.order_number_prefix || current.orderNumberPrefix,
+      acceptOrders: typeof data.accept_orders === 'boolean' ? data.accept_orders : current.acceptOrders,
+      maintenanceMode: typeof data.maintenance_mode === 'boolean' ? data.maintenance_mode : current.maintenanceMode,
+      sessionTimeoutHours:
+        typeof data.session_timeout_hours === 'number' ? data.session_timeout_hours : current.sessionTimeoutHours,
+      policies: {
+        ...current.policies,
+        ...(data.policies && typeof data.policies === 'object' ? data.policies : {})
+      }
+    };
+    writeJson(KEYS.SETTINGS, merged);
+    return merged;
+  } catch {
+    return current;
+  }
 }
 
 export function saveStoreSettings(

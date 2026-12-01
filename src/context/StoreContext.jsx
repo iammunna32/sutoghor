@@ -128,6 +128,7 @@ export function StoreProvider({ children }) {
       if (updated) {
         setCmsHomepage(getPublicHomepageConfig());
         setStoreAvailability(getPublicStoreAvailability());
+        setProducts(getPublicProducts(PRODUCTS));
       }
     });
 

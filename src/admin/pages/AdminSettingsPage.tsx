@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Save, ShieldAlert, KeyRound, LogOut, Smartphone } from 'lucide-react';
 import {
   type AdminSession,
   type StoreSettings,
   getStoreSettings,
+  syncStoreSettingsFromSupabase,
   saveStoreSettings,
   changeOwnPassword,
   logoutAdmin
@@ -21,6 +22,16 @@ export function AdminSettingsPage({ session, lang, onLogout }: Props) {
   const [newPassword, setNewPassword] = useState('');
   const [totpEnabled, setTotpEnabled] = useState(session.totpEnabled);
   const [msg, setMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    syncStoreSettingsFromSupabase().then((fresh) => {
+      if (active) setSettings(fresh);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const canBasic = hasPermission(session.role, 'settings.basic');
   const canDanger = hasPermission(session.role, 'settings.danger_zone');
